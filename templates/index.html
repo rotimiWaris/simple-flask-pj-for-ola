@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        a { text-decoration: none; margin: 0 5px; }
+        .btn { padding: 6px 12px; border-radius: 4px; background: #007bff; color: white; }
+        .btn:hover { background: #0056b3; }
+        .delete { background: #dc3545; }
+        .delete:hover { background: #a71d2a; }
+        ul { list-style: none; padding: 0; }
+        li { background: #fff; margin: 10px 0; padding: 12px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Contact Book by 21/69/0020</h1>
+    <div style="text-align:center; margin-bottom:20px;">
+        <a href="{{ url_for('add_contact') }}" class="btn">➕ Add New Contact</a>
+    </div>
+    <ul>
+        {% for contact in contacts %}
+        <li>
+            <strong>{{ contact.name }}</strong> - {{ contact.phone }} - {{ contact.email }}
+            <a href="{{ url_for('update_contact', contact_id=contact.id) }}" class="btn">✏️ Edit</a>
+            <a href="{{ url_for('delete_contact', contact_id=contact.id) }}" class="btn delete">🗑️ Delete</a>
+        </li>
+        {% else %}
+        <p style="text-align:center; color: gray;">No contacts yet. Add one!</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
